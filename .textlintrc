@@ -179,7 +179,8 @@
         "disableConsistencyGuidance": false,
         "disableStructureGuidance": false,
         "enableDocumentAnalysis": true
-      }
+      },
+      "preset-ai-words-ja": true
     }
   }
 }
