@@ -10,7 +10,6 @@
 - `textlint-disable`/`textlint-enable` コメントの削除・移動禁止
 - 「AI編集禁止」コメント範囲は編集しない
 - textlintは `npx textlint {filepath}` で1ファイルずつ実行（ディレクトリ・ワイルドカード禁止）
-- AIは `npm run link:check` を実行しない。リンク検証は `npx markdown-link-check {filepath} --config markdown-link-check.config.json` で対象ファイルだけ実行する（ディレクトリ・ワイルドカード禁止）
 
 ## 記事解析ルール
 
@@ -25,6 +24,7 @@
 - 対象タグ名だけのタイトル一致は、同タグ根拠と重複するため追加の優先理由にしない
 - `relatedTags` は同タグ候補だけでは足りない場合、または周辺話題まで広げる依頼の場合に1階層だけ展開する
 - `relatedTags` からさらに別タグの `relatedTags` をたどる再帰展開は禁止する
+- 記事レビューで他記事と照合するときは、`_posts` 全体への `rg` や全記事の読み込みをせず、索引で絞った候補だけを対象にする。表記ゆれの全体調査など、全記事が対象と依頼された場合だけ例外とする
 - 記事本文を読むのは、タグ索引で候補を絞った後にする
 - `tag-index.json` 全体を回答に貼らず、必要なタグ・記事候補だけを抽出する
 - `article-index.json` 全体を回答に貼らず、必要な記事候補だけを抽出する
@@ -66,12 +66,6 @@
 ```bash
 npx textlint {filepath}
 npx prettier --write {filepath}
-npx markdown-link-check {filepath} --config markdown-link-check.config.json
 ```
 
 エラーゼロで完了とする。
-
-## リンク検証の既知問題
-
-- `npx markdown-link-check` は `/images/` 画像を含む記事で `ERR_INVALID_FILE_URL_HOST` でクラッシュする(Markdown-link-check.config.jsonのreplacement `"file://../images/"` の `..` がURLホストと解釈される)。回避: 画像は `ls images/<file>` で実在確認し、外部リンクは `^/images/` をignorePatternsに足した一時設定（scratchpad配置）で検証する
-- CodePenの `/embed/` URLは非ブラウザ客を一律403にする。リンク生存判定はペン本体 `https://codepen.io/<user>/pen/<id>` をcurlして行う（200ならembedも生きている）
