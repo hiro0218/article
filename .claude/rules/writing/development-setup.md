@@ -30,8 +30,6 @@ npm run new -- -d "2024-01-01 12:34"  # 指定日時で記事作成
 
 1. `prettier --cache --write` — 自動フォーマット
 
-リンク検証（markdown-link-check）はコミット時には実行されない。`npx markdown-link-check {filepath} --config markdown-link-check.config.json` で対象ファイルごとに実行する（詳細は `CLAUDE.md` を参照）。
-
 ### 設定ファイル
 
 設定の実体は `.husky/pre-commit` と `package.json` の `nano-staged` を参照する。

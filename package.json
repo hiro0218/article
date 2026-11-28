@@ -11,7 +11,6 @@
     "tags:snippets": "node scripts/export-tag-snippets.js",
     "lint:text": "textlint --cache _posts",
     "format": "prettier --write _posts/*.md",
-    "link:check": "markdown-link-check _posts/*.md --config markdown-link-check.config.json",
     "postinstall": "npm run tags:export",
     "prepare": "husky"
   },
@@ -26,11 +25,10 @@
   "type": "module",
   "homepage": "https://github.com/hiro0218/article",
   "devDependencies": {
-    "@textlint-ja/textlint-rule-preset-ai-writing": "^1.7.1",
+    "@textlint-ja/textlint-rule-preset-ai-writing": "^1.7.2",
     "dayjs": "^1.11.23",
     "gray-matter": "^4.0.3",
     "husky": "^9.1.7",
-    "markdown-link-check": "^3.15.0",
     "minimist": "^1.2.8",
     "nano-staged": "^1.0.2",
     "prettier": "3.10.1",
