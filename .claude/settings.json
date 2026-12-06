@@ -1,4 +1,19 @@
 {
+  "permissions": {
+    "deny": [
+      "Bash(npm run lint:text:*)",
+      "Bash(npm run format:*)",
+      "Bash(npx textlint _posts)",
+      "Bash(npx textlint _posts/)",
+      "Bash(npx textlint .)",
+      "Bash(npx textlint --fix _posts)",
+      "Bash(npx textlint --fix _posts/)",
+      "Bash(npx textlint --fix .)",
+      "Bash(npx prettier --write _posts)",
+      "Bash(npx prettier --write _posts/)",
+      "Bash(npx prettier --write .)"
+    ]
+  },
   "hooks": {
     "SessionStart": [
       {
