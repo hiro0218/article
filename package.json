@@ -9,6 +9,7 @@
     "tags:index": "node scripts/export-tags.js",
     "tags:export": "npm run tags:index && npm run articles:index && node scripts/export-tag-snippets.js",
     "tags:snippets": "node scripts/export-tag-snippets.js",
+    "check:article": "node scripts/check-article.js",
     "lint:text": "textlint --cache _posts",
     "format": "prettier --write _posts/*.md",
     "postinstall": "npm run tags:export",
@@ -49,6 +50,7 @@
       "prettier --cache --write"
     ],
     "**/*.md": [
+      "node scripts/check-article.js",
       "node scripts/sort-tags.js",
       "prettier --cache --write",
       "textlint --cache --fix"
