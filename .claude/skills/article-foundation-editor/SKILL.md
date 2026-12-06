@@ -1,6 +1,6 @@
 ---
 name: article-foundation-editor
-description: 技術記事、雑記、レビュー、イベント感想、短いメモなど記事タイプを問わず、記事の土台を整えるスキル。フロントマターを変更せず、AI編集禁止範囲、textlint-disable/textlint-enable コメント、画像パス、見出し階層、である調、事実と主観の分離、読者前提、公開前の基礎品質を確認・修正する。記事初稿の整理、公開前の基礎チェック、技術記事以外の記事の最低限の読みやすさ調整で使う。
+description: 記事の土台を整える。「初稿を整えて」「公開前の基礎チェックをして」「読みやすくして」「である調にそろえて」と頼まれたときに使う。記事タイプは問わない。フロントマター、AI編集禁止範囲、textlint-disable/textlint-enable コメントは変えず、画像パス、見出し階層、である調、事実と主観の分離、読者前提を確認・修正する。
 ---
 
 # Article Foundation Editor
@@ -15,7 +15,9 @@ description: 技術記事、雑記、レビュー、イベント感想、短い�
 
 ## 絶対制約
 
-CLAUDE.md の絶対制約と執筆ルールに従う。
+AGENTS.md の絶対制約と執筆ルール、同じディレクトリの `checklist.md`(F1〜F6)に従う。
+
+節の対応: Read first =「絶対制約」、Steps =「ワークフロー」。Checklist block と Done when は「ワークフロー」の後にある。
 
 - `textlint-disable` / `textlint-enable` コメントは削除・移動しない(範囲内の本文は編集してよい)。変更が必要なら変更案として報告する。
 - `AI編集禁止` の終了位置が判断できない場合は、該当箇所を編集せず報告する。
@@ -26,11 +28,24 @@ CLAUDE.md の絶対制約と執筆ルールに従う。
 
 依頼が「レビュー」「提案」「dry-run」の場合はファイルを編集しない。編集を依頼された場合だけ、保護範囲を避けてファイルを変更する。
 
-1. フロントマター、`textlint` コメント、`AI編集禁止` 範囲を確認する
+1. フロントマター、`textlint` コメント、`AI編集禁止` 範囲を確認する。F2・F5・F6 は `node scripts/check-article.js {filepath}` の終了コードで判定する(`_posts` 配下だけが対象で、それ以外は目視)
 2. `title` / `tags` と本文冒頭から記事タイプを判定する
 3. 記事タイプ別の観点で、必要最小限の補正を行う
-4. 編集した場合は CLAUDE.md『品質検証』のコマンドをエラーゼロまで実行する
+4. 編集した場合は AGENTS.md『品質検証』のコマンドをエラーゼロまで実行する。直す箇所が無く編集しなかった場合は、編集しなくてよい。`npx textlint {filepath}` と `npx prettier --check {filepath}` の終了コードだけ報告する(`--write` はしない)
 5. 実行できない検証は未実行理由を報告する。報告には判定した記事タイプと、保護範囲・textlint コメントへの変更提案(あれば)を含める
+
+## Checklist block
+
+作業前に `checklist.md` を Read する。報告の末尾に F1〜F6 を `ID: 適合 / 違反 / 対象外` で1行ずつ書く。
+
+## Done when
+
+- 編集した場合、`npx textlint {filepath}` の終了コードが0である。
+- 編集した場合、`npx prettier --write {filepath}` を実行済みで終了コードが0である。編集しなかった場合は、手順 4 の `npx prettier --check {filepath}` の終了コードが0である。
+- フロントマター(先頭の `---` から次の `---` まで)の差分がゼロである。追跡済みは `git diff {filepath}`、未追跡は編集前に Read した内容との比較で判定する。
+- `textlint-disable` / `textlint-enable` のコメントが削除・変更されていない(追跡済みは `node scripts/check-article.js {filepath}` が HEAD と比べて検査し、同じ行の本文の編集は許可する。未追跡は編集前に Read した内容と比べる)。
+- レビュー・提案・dry-run の依頼では、対象ファイルの差分がゼロである。
+- 報告に F1〜F6 の6行がある。
 
 ## 記事タイプ判定
 
