@@ -33,7 +33,7 @@
 - `tag-index.json` または `article-index.json` が存在しない、または古い可能性がある場合は `npm run tags:export` で生成してから読む
 - push時は `npm run tags:export` で `tag-index.json`、`article-index.json` とタグスニペットを再生成する
 
-詳細な候補選定が必要な場合は `.claude/skills/article-context-router/SKILL.md` の手順に従う。
+詳細な候補選定が必要な場合は `.claude/skills/related-articles/SKILL.md` の手順に従う。
 
 ## 記事タイプと執筆ルール
 
@@ -66,6 +66,7 @@
 ```bash
 npx textlint {filepath}
 npx prettier --write {filepath}
+node scripts/check-article.js {filepath}
 ```
 
 エラーゼロで完了とする。
