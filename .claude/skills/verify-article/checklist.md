@@ -9,3 +9,4 @@
 - V7: `.textlintrc` の allowlist 追加やルール無効化で回避していない
 - V8: フロントマター、`textlint-disable`/`textlint-enable` コメント、「AI編集禁止」範囲を変更していない
 - V9: `node scripts/check-article.js {filepath}` が終了コード 0 である(`_posts` 以外は対象外)
+- V10: `width` か `height` を持つ `<img>` を原寸と照らし、ずれと計測できない画像が無い(該当する画像が無ければ `PASS(該当なし)`)
