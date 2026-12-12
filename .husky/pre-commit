@@ -1,1 +1,2 @@
+node scripts/compress-images.js
 ./node_modules/.bin/nano-staged

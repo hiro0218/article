@@ -10,6 +10,7 @@
 - `textlint-disable`/`textlint-enable` コメントの削除・移動禁止
 - 「AI編集禁止」コメント範囲は編集しない
 - textlintは `npx textlint {filepath}` で1ファイルずつ実行（ディレクトリ・ワイルドカード禁止）
+- コミット時にpre-commitがステージした `images/` のPNG・JPEG・WebPを圧縮する（`scripts/compress-images.js`）。アニメーション画像と、ステージしていない変更がある画像は書き換えない
 
 ## 記事解析ルール
 
