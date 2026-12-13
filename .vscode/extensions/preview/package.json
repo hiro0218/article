@@ -1,0 +1,18 @@
+{
+  "name": "article-preview",
+  "displayName": "Article Preview",
+  "description": "Markdown preview support for HTML images and alerts in this repository",
+  "publisher": "local",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.104.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "markdown.markdownItPlugins": true,
+    "markdown.previewStyles": [
+      "./preview.css"
+    ]
+  }
+}
