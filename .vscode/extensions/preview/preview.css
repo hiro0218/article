@@ -1,0 +1,25 @@
+body,
+body .github-markdown-body {
+  font-family: 'Noto Sans JP', sans-serif;
+  line-height: 1.8;
+}
+
+.markdown-alert {
+  border-left-color: #0969da;
+}
+
+.markdown-alert-tip {
+  border-left-color: #1a7f37;
+}
+
+.markdown-alert-important {
+  border-left-color: #8250df;
+}
+
+.markdown-alert-warning {
+  border-left-color: #9a6700;
+}
+
+.markdown-alert-caution {
+  border-left-color: #cf222e;
+}

@@ -1,4 +1,5 @@
 {
+  "markdown.preview.breaks": true,
   "[markdown]": {
     "editor.quickSuggestions": {
       "comments": false,
